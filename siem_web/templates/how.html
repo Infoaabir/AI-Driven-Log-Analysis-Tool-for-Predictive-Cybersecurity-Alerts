@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <h1>How It Works</h1>
+
+  <section class="card">
+    <h2>Alert Pipeline (Concept)</h2>
+    <pre class="pre">Network/System/DB/Web logs
+        |
+        v
+Preprocessing (windowing, encoding, scaling)
+        |
+        v
+Autoencoder (reconstruction error / MSE)
+        |
+   +----+------------------+
+   |                       |
+   | MSE rising toward thr |  MSE > threshold
+   | (early warning)       |  (anomaly detected)
+   v                       v
+PROACTIVE alert         Attack classification (RF / other)
+   |                       |
+   +-----------+-----------+
+               v
+          Fused alert output (risk + confidence)</pre>
+    <p class="muted">Your project uses two dataset-specific pipelines (CICIDS + UNSW) but standardizes the alert outputs.</p>
+  </section>
+
+  <section class="card">
+    <h2>Profiles in This Web App</h2>
+    <ul>
+      <li><b>network_cicids</b>: expects a window (T×F) and uses your CICIDS AE + RF.</li>
+      <li><b>network_unsw</b>: expects a feature vector (F), computes AE MSE, builds hybrid [F + MSE], then uses your UNSW RF.</li>
+    </ul>
+    <p class="muted">Folders for additional model types exist under models/ (system_logs, database_logs, webserver_logs). You can add predictors later.</p>
+  </section>
+{% endblock %}

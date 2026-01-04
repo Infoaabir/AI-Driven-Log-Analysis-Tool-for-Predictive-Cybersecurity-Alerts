@@ -1,0 +1,31 @@
+UNSW-NB15 VALIDATION RESULTS
+==============================
+Accuracy: 0.8786
+
+              precision    recall  f1-score   support
+
+      BENIGN       1.00      1.00      1.00     56000
+         DOS       0.39      0.88      0.54     12264
+    EXPLOITS       0.99      0.82      0.89     74526
+     MALWARE       0.18      0.42      0.25      1876
+       RECON       0.99      0.84      0.91     30675
+
+    accuracy                           0.88    175341
+   macro avg       0.71      0.79      0.72    175341
+weighted avg       0.94      0.88      0.90    175341
+
+CICIDS2017 VALIDATION RESULTS (Sample N=5000)
+==============================
+Accuracy: 0.7794
+
+              precision    recall  f1-score   support
+
+      BENIGN       0.77      0.87      0.82      2853
+  BruteForce       0.00      0.00      0.00       620
+        DDoS       0.00      0.00      0.00         0
+         DoS       0.82      0.93      0.87      1527
+
+    accuracy                           0.78      5000
+   macro avg       0.40      0.45      0.42      5000
+weighted avg       0.69      0.78      0.73      5000
+

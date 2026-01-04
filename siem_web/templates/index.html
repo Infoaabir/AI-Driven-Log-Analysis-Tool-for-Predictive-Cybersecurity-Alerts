@@ -1,0 +1,146 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <h1>Dashboard</h1>
+
+  <section class="card">
+    <h2>Automatic Predict (Replay Test Traffic)</h2>
+    <div class="row">
+      <label>Profile</label>
+      <select id="autoProfile">
+        {% for p in profiles %}
+          <option value="{{p}}" {% if p == auto_profile %}selected{% endif %}>{{p}}</option>
+        {% endfor %}
+      </select>
+
+      <label>Interval (sec)</label>
+      <input id="autoInterval" type="number" min="0.1" max="10" step="0.1" value="1.0" />
+
+      <button id="autoToggle" class="btn">{{ 'Stop' if auto_enabled else 'Start' }}</button>
+      <span id="autoState" class="badge {{ 'on' if auto_enabled else 'off' }}">{{ 'RUNNING' if auto_enabled else 'STOPPED' }}</span>
+    </div>
+    <p class="muted">This simulates real-time logs by replaying your held-out CICIDS/UNSW data windows through the models.</p>
+  </section>
+
+  <section class="card">
+    <h2>Manual Predict (Send One Log Window)</h2>
+    <p class="muted">Use this for API testing. For CICIDS: window must be (T x F). For UNSW: features must be (F).</p>
+
+    <div class="row">
+      <label>Profile</label>
+      <select id="manualProfile">
+        {% for p in profiles %}
+          <option value="{{p}}">{{p}}</option>
+        {% endfor %}
+      </select>
+      <button id="sendBtn" class="btn">Predict Now</button>
+    </div>
+
+    <textarea id="payload" rows="8" spellcheck="false">{
+  "timestamp": "{{ ('' ) }}",
+  "window": [[0,0,0],[0,0,0]],
+  "features": [0,0,0]
+}</textarea>
+
+    <pre id="manualOut" class="pre"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Recent Alerts</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Source</th>
+          <th>Risk</th>
+          <th>Anomaly</th>
+          <th>Attack Type</th>
+          <th>Confidence</th>
+          <th>MSE</th>
+        </tr>
+      </thead>
+      <tbody id="recentBody">
+        {% for p in recent %}
+          <tr>
+            <td>{{ p.timestamp }}</td>
+            <td>{{ p.source }}</td>
+            <td><span class="badge {{ p.risk_level|lower }}">{{ p.risk_level }}</span></td>
+            <td>{{ 'YES' if p.anomaly else 'NO' }}</td>
+            <td>{{ p.attack_type }}</td>
+            <td>{{ '%.2f'|format(p.confidence) }}</td>
+            <td>{{ '%.6f'|format(p.details.mse) if p.details and p.details.mse is defined else '' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function refreshRecent() {
+  const res = await fetch('/api/predictions?limit=25');
+  const data = await res.json();
+  const body = document.getElementById('recentBody');
+  body.innerHTML = '';
+  for (const p of data) {
+    const mse = (p.details && (p.details.mse !== undefined)) ? Number(p.details.mse).toFixed(6) : '';
+    body.innerHTML += `
+      <tr>
+        <td>${p.timestamp || ''}</td>
+        <td>${p.source}</td>
+        <td><span class="badge ${String(p.risk_level || '').toLowerCase()}">${p.risk_level}</span></td>
+        <td>${p.anomaly ? 'YES' : 'NO'}</td>
+        <td>${p.attack_type}</td>
+        <td>${Number(p.confidence || 0).toFixed(2)}</td>
+        <td>${mse}</td>
+      </tr>`;
+  }
+}
+
+document.getElementById('autoToggle').addEventListener('click', async () => {
+  const autoState = document.getElementById('autoState');
+  const btn = document.getElementById('autoToggle');
+  const profile = document.getElementById('autoProfile').value;
+  const interval = Number(document.getElementById('autoInterval').value || 1);
+
+  const status = await (await fetch('/api/status')).json();
+  const enabled = !status.auto.enabled;
+
+  const res = await fetch('/api/auto_predict', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({enabled, profile, interval_sec: interval})
+  });
+  const out = await res.json();
+
+  if (out.ok) {
+    const running = out.auto.enabled;
+    btn.textContent = running ? 'Stop' : 'Start';
+    autoState.textContent = running ? 'RUNNING' : 'STOPPED';
+    autoState.className = 'badge ' + (running ? 'on' : 'off');
+  }
+});
+
+document.getElementById('sendBtn').addEventListener('click', async () => {
+  const profile = document.getElementById('manualProfile').value;
+  const payloadText = document.getElementById('payload').value;
+  const outEl = document.getElementById('manualOut');
+
+  let payload;
+  try { payload = JSON.parse(payloadText); }
+  catch (e) { outEl.textContent = 'Invalid JSON: ' + e; return; }
+
+  const res = await fetch('/api/predict/' + profile, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload)
+  });
+  const out = await res.json();
+  outEl.textContent = JSON.stringify(out, null, 2);
+  await refreshRecent();
+});
+
+setInterval(refreshRecent, 1500);
+</script>
+{% endblock %}

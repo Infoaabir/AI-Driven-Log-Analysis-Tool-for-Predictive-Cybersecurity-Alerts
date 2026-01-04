@@ -1,0 +1,72 @@
+Research Paper
+Year
+Advantages
+Weaknesses
+TP/TN/Accuracy
+Improvement Suggestions
+AI-Driven Cyber Threat Detection and Log Analysis
+2025
+Use ARIMA for time-series analysis of cyber-attack trends.
+Limited to linear forecasting; lacks real-time integration.
+-
+Incorporate nonlinear models like LSTM for enhanced prediction accuracy
+Optimized LSTM-IDS (Dash et al.)
+2025
+Low false alarms via deep learning (LSTM) optimizations
+High-speed network traffic still poses scalability issues
+CICIDS2017: 99.8%accuracy (SSA-LSTMIDS)
+Explore real-time deployment on high-velocity traffic
+XAI-IDS Framework (Arreche et al.)
+2024
+Provides global feature importance and local instance explanations for model decisions
+Some black-box models (DNN, etc.) still less interpretable than simpler models, even with XAI
+CICIDS2017: ~99%accuracy for models (ADA, RF)
+Integrate real-time explanation filtering (show only most significant factors) to avoid analyst overload
+Enhancing Cyber Security Through Predictive Analytics
+2025
+Focuses on real time threat detection using predictive analytics.
+Limited discussion on scalability and real-world implementation
+-
+Develop scalable models and test in real-world environments.
+Multi-Stage Attack Detection Li et al.
+2023
+Excels in detecting multi-stage intrusion chains by combining weak learners
+– Primarily a supervised approach – may struggle with attacks not seen in training (zero-days)
+CICIDS2017: 97.29% accuracy
+Combine boosting with deep learning (e.g., boosted autoencoders) to capture more complex patterns
+Two-Stage LSTM-AE Model (Hnamte et al.)
+2023
+Unsupervised–supervised hybrid: autoencoder learns data patterns, LSTM classifies – improving adaptability to evolving traffic
+Training two-stage model can be time-consuming (autoencoder pre-training + LSTM)
+-
+Investigate incremental training to update the autoencoder with new attack data
+LogLLaMA: Transformer-based Log Anomaly Detection with LLaMA
+2025
+Learns long-range patterns in logs via Top-K prediction reward.
+Large models require heavy training (LLaMA-2); resource-intensive.
+-
+• Optimize RL training (e.g., fewer samples, lighter fine-tuning). • Benchmark against other log datasets
+Anomaly Detection in Network Traffic for Insider Threat Identification: A Comparative Study
+2025
+Uses network flow features to detect insider threats. • Random Forest outperforms Isolation Forest
+Only tested 2,000 records simulated dataset.Supervised RF needs labeled attacks. • IF (unsupervised) has lower detection
+F1: Random Forest = 0.6425; Isolation Forest = 0.4624
+Propose a hybrid model combining supervised and unsupervised strengths
+AI-Driven Firewall Log Analysis: Enhancing Threat Detection with Deep Learning Techniques
+2025
+Deep learning on firewall logs reduces false positives and improves threat visibility
+Relies on labeled data (UNSW-NB15) and feature engineering. • May not generalize beyond tested datasets.
+Accuracy ≈86%
+Extend to additional log sources (e.g. host OS logs) and real-time data streams
+SIEM for Real-Time Threat Detection”
+2024
+Advocates AI/ML-augmented SIEM: faster, more accurate detection with automated correlation
+• Real-time SIEM challenges include high false positives
+-
+• Enhance machine learning rules to cut down false positives
+Research Gaps and Improvement :
+High False-Positive Rates: Most log-based systems still suffer from many false alarms. SIEM surveys note 40%+ of alerts are false positives.
+Labeled Data Dependence: Many approaches rely on supervised learning, requiring annotated logs. Unsupervised or hybrid methods (e.g. combining Isolation Forest with classifiers) have been suggested but are less mature. Future work should focus on semi/unsupervised techniques to handle unlabeled or evolving log data
+Heterogeneity of Log Data: Real-world logs are diverse (different formats, sources, and noise). Several papers note that models struggle with unstructured or multi-source logs Future systems should better handle schema variation and correlate events across streams.
+Adaptivity and Drift: Static models degrade over time as threats evolve. Some works call for adaptive learning and continual training  Real-time log analysis systems need mechanisms for concept drift (automatic retraining or online learning) to remain effective.
+Explainability and Transparency: Gap: Many AI models are black-box systems, lacking transparency in decision-making. XAI Solution: Use techniques like LIME or SHAP to explain why specific logs were flagged. This provides human-readable reasoning, allowing cybersecurity professionals to understand why the system flagged a log as anomalous and thus take action more confidently

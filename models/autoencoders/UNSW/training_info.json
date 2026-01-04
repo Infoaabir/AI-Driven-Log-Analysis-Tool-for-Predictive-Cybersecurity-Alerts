@@ -1,0 +1,7 @@
+{
+  "train_mse_mean": 91.26678925988749,
+  "train_mse_std": 572.7481579990842,
+  "threshold_simple": 1809.5112632571402,
+  "threshold_youden": 91.5434941269212,
+  "roc_idx_youden": 23563
+}

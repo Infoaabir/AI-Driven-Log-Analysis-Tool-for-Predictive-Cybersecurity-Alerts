@@ -1,0 +1,42 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+. Python
+.env
+
+# ---- OS / IDE ----
+.DS_Store
+Thumbs.db
+.vscode/
+
+# ---- Ignore archive folder (requested) ----
+archive/
+
+# ---- Ignore datasets (requested) ----
+# Raw datasets
+data/raw/
+# Processed dataset arrays
+data/processed/
+
+# ---- Ignore large ML artifacts / generated arrays ----
+# Numpy arrays (usually large)
+*.npy
+
+# Trained model binaries (use Git LFS if you must version them)
+*.joblib
+*.keras
+*.h5
+*.weights.h5
+
+# Common preprocessing artifacts
+*.save
+
+# Generated outputs
+results/final_fused_alerts.json
+fusion/*_alerts.json
+
+# Temporary / extracted docs
+temp_proposal_extracted/
+Documents/temp_lit/

@@ -1,0 +1,13 @@
+              precision    recall  f1-score   support
+
+      BENIGN     0.9734    0.7412    0.8416     25658
+ BRUTE_FORCE     0.0000    0.0000    0.0000         0
+         DOS     0.7889    0.9998    0.8819     12807
+    EXPLOITS     0.0000    0.0000    0.0000         0
+     MALWARE     0.0000    0.0000    0.0000      1149
+       RECON     0.0000    0.0000    0.0000       620
+  WEB_ATTACK     0.0000    0.0000    0.0000         0
+
+    accuracy                         0.7909     40234
+   macro avg     0.2518    0.2487    0.2462     40234
+weighted avg     0.8719    0.7909    0.8174     40234
